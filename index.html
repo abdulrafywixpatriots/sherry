@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Scope & Support Proposal | Solstice BioSpa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0f172a;
+--secondary:#1e293b;
+--gold:#c9a227;
+--gold-light:#e6c86e;
+--teal:#0f766e;
+--bg:#f8f9fb;
+--white:#ffffff;
+--text:#374151;
+--border:#e5e7eb;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#f3f4f6;
+color:var(--text);
+line-height:1.8;
+}
+
+/* PDF READY */
+
+@page{
+size:A4;
+margin:0;
+}
+
+@media print{
+
+body{
+background:#fff;
+}
+
+.page{
+page-break-after:always;
+box-shadow:none!important;
+margin:0!important;
+width:100%!important;
+max-width:none!important;
+}
+
+}
+
+/* DOCUMENT */
+
+.document{
+max-width:1100px;
+margin:40px auto;
+}
+
+/* PAGE */
+
+.page{
+background:#fff;
+min-height:1122px;
+position:relative;
+overflow:hidden;
+margin-bottom:40px;
+box-shadow:0 25px 80px rgba(0,0,0,.08);
+}
+
+/* COVER */
+
+.cover{
+background:
+linear-gradient(135deg,
+rgba(15,23,42,.95),
+rgba(15,118,110,.95)),
+url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600');
+background-size:cover;
+background-position:center;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:80px;
+}
+
+.cover-content{
+max-width:800px;
+}
+
+.cover-subtitle{
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:14px;
+margin-bottom:25px;
+opacity:.8;
+}
+
+.cover h1{
+font-family:'Cormorant Garamond',serif;
+font-size:72px;
+line-height:1;
+margin-bottom:25px;
+font-weight:700;
+}
+
+.cover h2{
+font-size:24px;
+font-weight:300;
+margin-bottom:40px;
+}
+
+.cover-line{
+width:120px;
+height:2px;
+background:var(--gold);
+margin:30px auto;
+}
+
+.cover-footer{
+margin-top:80px;
+font-size:14px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+/* INNER PAGES */
+
+.page-content{
+padding:70px;
+}
+
+.section-label{
+color:var(--gold);
+text-transform:uppercase;
+letter-spacing:3px;
+font-size:13px;
+font-weight:600;
+margin-bottom:10px;
+}
+
+.page-title{
+font-family:'Cormorant Garamond',serif;
+font-size:48px;
+color:var(--primary);
+margin-bottom:30px;
+}
+
+.intro-box{
+background:linear-gradient(135deg,#f8fafc,#ffffff);
+padding:40px;
+border-left:5px solid var(--gold);
+border-radius:16px;
+margin-bottom:40px;
+}
+
+.intro-box p{
+margin-bottom:20px;
+}
+
+.highlight{
+background:linear-gradient(135deg,#ecfeff,#f0fdfa);
+border:1px solid rgba(15,118,110,.15);
+padding:30px;
+border-radius:18px;
+margin:30px 0;
+}
+
+.section-heading{
+font-family:'Cormorant Garamond',serif;
+font-size:38px;
+color:var(--primary);
+margin-bottom:25px;
+}
+
+/* TABLE */
+
+.table-wrapper{
+margin-top:30px;
+overflow:hidden;
+border-radius:18px;
+border:1px solid var(--border);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+thead{
+background:var(--primary);
+color:white;
+}
+
+th{
+padding:22px;
+font-weight:600;
+font-size:14px;
+letter-spacing:.5px;
+}
+
+td{
+padding:22px;
+border-bottom:1px solid var(--border);
+vertical-align:top;
+}
+
+tbody tr:nth-child(even){
+background:#fafafa;
+}
+
+/* COST CARD */
+
+.cost-card{
+margin-top:35px;
+background:
+linear-gradient(135deg,
+var(--primary),
+var(--teal));
+color:white;
+padding:35px;
+border-radius:20px;
+text-align:center;
+}
+
+.cost-card h3{
+font-size:18px;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:10px;
+}
+
+.cost-card .amount{
+font-size:42px;
+font-weight:700;
+}
+
+/* TIMELINE */
+
+.timeline{
+position:relative;
+margin-top:50px;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:22px;
+top:0;
+bottom:0;
+width:3px;
+background:var(--gold);
+}
+
+.timeline-item{
+position:relative;
+padding-left:80px;
+margin-bottom:40px;
+}
+
+.timeline-dot{
+width:18px;
+height:18px;
+background:var(--gold);
+border-radius:50%;
+position:absolute;
+left:14px;
+top:10px;
+}
+
+.timeline-card{
+background:white;
+border:1px solid var(--border);
+padding:25px;
+border-radius:16px;
+}
+
+.timeline-card h4{
+margin-bottom:10px;
+color:var(--primary);
+}
+
+/* SUPPORT CARDS */
+
+.option-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:35px;
+}
+
+.option-card{
+border:1px solid var(--border);
+padding:30px;
+border-radius:20px;
+background:white;
+transition:.3s;
+}
+
+.option-card h3{
+color:var(--primary);
+margin-bottom:15px;
+}
+
+.option-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+/* CTA */
+
+.cta{
+background:
+linear-gradient(135deg,
+var(--primary),
+#134e4a);
+color:white;
+padding:60px;
+border-radius:24px;
+text-align:center;
+}
+
+.cta h2{
+font-family:'Cormorant Garamond',serif;
+font-size:52px;
+margin-bottom:20px;
+}
+
+.signature-area{
+margin-top:60px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+}
+
+.signature-box{
+border-top:1px solid #d1d5db;
+padding-top:15px;
+}
+
+.footer{
+position:absolute;
+bottom:25px;
+left:70px;
+right:70px;
+display:flex;
+justify-content:space-between;
+font-size:12px;
+color:#94a3b8;
+}
+
+@media(max-width:991px){
+
+.option-grid{
+grid-template-columns:1fr;
+}
+
+.page-content{
+padding:35px;
+}
+
+.cover h1{
+font-size:48px;
+}
+
+.page-title{
+font-size:38px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="document">
+
+<!-- COVER PAGE -->
+
+<section class="page cover">
+
+<div class="cover-content">
+
+<div class="cover-subtitle">
+Operational Scope & Support Proposal
+</div>
+
+<h1>Solstice BioSpa</h1>
+
+<div class="cover-line"></div>
+
+<h2>
+Subscription Fees, Post-Launch Support & Operational Readiness
+</h2>
+
+<div class="cover-footer">
+July 4th Launch Preparation
+</div>
+
+</div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="page">
+
+<div class="page-content">
+
+<div class="section-label">Proposal Overview</div>
+
+<h2 class="page-title">Introduction</h2>
+
+<div class="intro-box">
+
+<p>Hi Sherry,</p>
+
+<p>
+Thanks for the quick response! I’m thrilled that the operational scope aligns perfectly with your vision for Solstice BioSpa.
+</p>
+
+<p>
+Before diving into your questions, I just want to ensure we are completely aligned on the financials—the total all-in fixed fee from my previous breakdown is $2,450 (just pointing that out in case the $1,850 in your message was a quick typo!).
+</p>
+
+<p>
+To help you map out your ongoing operational run-rate accurately for the July 4th launch, here is the transparent breakdown of the subscription fees and post-launch support details.
+</p>
+
+</div>
+
+<h2 class="section-heading">
+Recurring Tool & Subscription Fees
+</h2>
+
+<div class="highlight">
+To maintain absolute security, data ownership, and compliance, all accounts will be set up directly under your ownership using your billing details. You will simply grant me partner/admin access. This ensures you have 100% control over your client data from day one.
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+<tr>
+<th>Tool / Platform</th>
+<th>Required Plan</th>
+<th>Monthly Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Wix Business Plan</td>
+<td>Already Active</td>
+<td>$0</td>
+<td>Covers core Wix Bookings, basic CRM tagging, and initial automation triggers.</td>
+</tr>
+
+<tr>
+<td>Omnisend</td>
+<td>Free or Standard Plan + SMS Credits</td>
+<td>~$16 – $30 / mo</td>
+<td>The base plan is highly affordable; your actual cost will scale slightly depending on exactly how many SMS reminders fire per month ($0.015 per text).</td>
+</tr>
+
+<tr>
+<td>Tidio AI Chat</td>
+<td>Starter or Lyro AI Plan</td>
+<td>~$29 / mo</td>
+<td>Necessary to activate the automated AI FAQ response bot (Lyro) to handle automated guest inquiries.</td>
+</tr>
+
+<tr>
+<td>Wix Email Marketing</td>
+<td>Free Tier (to start)</td>
+<td>$0 / mo</td>
+<td>Wix allows basic email sending for free. As your contact list scales past launch, you can scale this up for a few dollars a month.</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="cost-card">
+<h3>Estimated Total Launch Run-Rate</h3>
+<div class="amount">~$45 – $60</div>
+<p>per month in third-party software costs</p>
+</div>
+
+</div>
+
+<div class="footer">
+<span>Solstice BioSpa Proposal</span>
+<span>Page 02</span>
+</div>
+
+</section>
+
+<!-- SUPPORT PAGE -->
+
+<section class="page">
+
+<div class="page-content">
+
+<div class="section-label">
+Support & Evolution
+</div>
+
+<h2 class="page-title">
+Post-Launch Support & Evolution
+</h2>
+
+<p>
+I don’t believe in coding a system, handing over the keys, and vanishing—especially right before a grand opening. Here is how we ensure Solstice BioSpa stays operational and agile:
+</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-card">
+
+<h4>The First 7 Days (Included)</h4>
+
+<p>
+This safety-net period is designed to catch real-world edge cases once live clients start interacting with the system.
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-card">
+
+<h4>Bug Fixes & Tweaks</h4>
+
+<p>
+Resolving any automation misfires, SMS delivery sync delays, or formatting adjustments.
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-card">
+
+<h4>Operational Questions</h4>
+
+<p>
+Quick support for you and your staff if someone forgets how to manage a calendar slot or view a CRM tag.
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-card">
+
+<h4>Workflow Adjustments</h4>
+
+<p>
+Minor text updates in the automated emails or SMS copy based on early guest feedback.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<h2 class="section-heading" style="margin-top:60px;">
+Beyond Day 7: Long-Term Support Options
+</h2>
+
+<div class="option-grid">
+
+<div class="option-card">
+<h3>Option A</h3>
+<p>
+On-Demand / Per-Project (Most Popular): If you need new automations, a new seasonal email campaign layout, or a structural change down the road, you simply send over the request. I will provide a quick, clear, fixed-fee quote for that specific update. This keeps your costs strictly tied to your actual business needs—no unpredictable hourly invoices.
+</p>
+</div>
+
+<div class="option-card">
+<h3>Option B</h3>
+<p>
+On-Demand Hourly: For ad-hoc troubleshooting, quick unmapped questions, or rapid staff training sessions, I bill at a transparent hourly rate of $75/hr, tracked to the minute.
+</p>
+</div>
+
+<div class="option-card">
+<h3>Option C</h3>
+<p>
+Monthly Retainer: If you anticipate needing continuous weekly updates, active list management, and monthly performance optimization for your marketing flows, we can discuss a small monthly support retainer after launch.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+<span>Solstice BioSpa Proposal</span>
+<span>Page 03</span>
+</div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="page">
+
+<div class="page-content">
+
+<div class="cta">
+
+<h2>Next Steps</h2>
+
+<p style="font-size:18px;">
+I am wrapping up the links to those live automation and booking workflow examples now and will drop them right into our main chat thread in just a few moments so you can see them in action.
+</p>
+
+<br><br>
+
+<p style="font-size:18px;">
+If this transparent breakdown of the run-rate looks solid and you are ready to secure our sprint timeline for the July 4th launch, let me know. I will send over our official agreement so we can open up the project environment and begin syncing your assets!
+</p>
+
+</div>
+
+<div class="signature-area">
+
+<div class="signature-box">
+Authorized Signature
+</div>
+
+<div class="signature-box">
+Date
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+<span>Solstice BioSpa Proposal</span>
+<span>Page 04</span>
+</div>
+
+</section>
+
+</div>
+
+</body>
+</html>
